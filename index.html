@@ -327,6 +327,8 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
 .site-nav { position: fixed; inset: 0 0 auto; z-index: 100; background: transparent; transition: background var(--mk-fast), box-shadow var(--mk-fast); }
 .site-nav.scrolled { background: rgb(6 15 35 / 0.96); box-shadow: 0 1px 0 rgb(180 200 235 / 0.2); }
 .site-nav .mk-header { padding-block: 14px; }
+/* Phones and tablets: the header is always solid, so it stays readable over light sections */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) { .site-nav { background: rgb(6 15 35 / 0.96); } }
 .nav-dropdown { visibility: hidden; opacity: 0; transition: opacity var(--mk-fast), visibility var(--mk-fast); }
 .nav-dropdown.open { visibility: visible; opacity: 1; }
 #workNavItem { display: flex; align-items: center; }
