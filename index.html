@@ -519,6 +519,12 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
 
 footer .mk-footer { padding-bottom: 40px; }
 .mk-footer__copyright { justify-self: stretch; align-self: stretch; width: 100%; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--text-muted); font: 400 0.9375rem / 1.5 var(--mk-font-serif); text-align: center; }
+
+/* Footer columns and links are centred, like the name above them. */
+footer .mk-footer__columns { text-align: center; justify-items: center; }
+footer .mk-footer__columns ul { justify-items: center; align-items: center; }
+footer .foot-mail { justify-content: center; }
+footer .foot-mail::before { content: ''; width: 28px; }
 </style>
 </head>
 <body>
