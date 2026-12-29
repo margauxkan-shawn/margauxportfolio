@@ -472,12 +472,12 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .resume-inner .mk-tabs [role='tab']::after { transition: none; } }
 @media print { .resume-next { display: none; } }
-.resume-note { max-width: 46rem; color: #fff; font-style: normal; font-weight: 600; font-size: 1.25rem; line-height: 1.45; text-wrap: balance; }
+.resume-note { max-width: 46rem; color: #fff; font-style: normal; font-weight: 400; font-size: 1.25rem; line-height: 1.45; text-wrap: balance; }
 .mk-hero__main { grid-template-columns: minmax(0, 1fr) minmax(0, 374px); }
 @media (max-width: 860px) { .mk-hero__main { grid-template-columns: minmax(0, 1fr); } .mk-hero__arch { width: min(253px, 68%); } }
 
 /* Selected work divider: the heading opens the case studies, not the intro */
-.work-head { scroll-margin-top: 112px; padding-top: 0; padding-bottom: var(--mk-space-4); background: var(--surface); border-top: 3px solid #c9973f; }
+.work-head { scroll-margin-top: 112px; padding-top: 0; padding-bottom: var(--mk-space-4); background: var(--surface); border-top: 1px solid #c9973f; }
 .work-divider { display: grid; place-items: center; width: 56px; height: 56px; margin: -30px auto var(--mk-space-5); border: 2px solid #c9973f; border-radius: 50%; background: var(--surface); color: #c9973f; }
 .r-subhead { margin-top: var(--mk-space-4); }
 /* Hero: a still hairline (no loading bar), and one phrase at a time */
@@ -486,7 +486,7 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
 .mk-hero__endings > [data-on] { transition: opacity 0.6s ease 0.5s; }
 /* The title anchors the section; this rule separates it from the first case study */
 .work-head { padding-bottom: var(--mk-space-3); }
-.work-head::after { content: ''; width: min(1080px, 100%); height: 2px; margin-top: var(--mk-space-5); background: #c9973f; }
+.work-head::after { content: ''; width: min(calc(var(--mk-page) - 2 * var(--mk-gutter)), 100%); height: 1px; margin-top: var(--mk-space-5); background: #c9973f; }
 /* Lift the black phone frame off the night sky: a fine light rim plus a soft blue halo */
 .case-panel[data-surface='night'] .case-thumb--phone img { filter: drop-shadow(0 0 1px #cfe0ff) drop-shadow(0 0 14px rgb(150 188 255 / 0.65)) drop-shadow(0 0 44px rgb(110 155 240 / 0.5)); }
 </style>
@@ -631,7 +631,7 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
       <h2 class="mk-text mk-text--title">Margaux Kan</h2>
       <p class="mk-text mk-text--lead">Senior Design Leader · 18+ years</p>
       <p class="mk-text mk-text--body resume-note">This is my general résumé. I tailor the emphasis for each role; the facts stay the same.</p>
-      <div class="mk-pagehero__actions"><a class="mk-button mk-button--primary" href="Margaux_Kan_Resume.pdf" target="_blank" rel="noopener">Print / Save as PDF</a><a class="mk-button mk-button--secondary" href="http://linkedin.com/in/margaux-kan-07b4502" target="_blank" rel="noopener">LinkedIn</a><a class="mk-button mk-button--secondary" style="text-transform:none;letter-spacing:.06em" href="mailto:margauxkan@gmail.com">margauxkan@gmail.com</a></div>
+      <div class="mk-pagehero__actions"><a class="mk-button mk-button--primary" href="Margaux_Kan_Resume.pdf" target="_blank" rel="noopener">Print / Save as PDF</a><a class="mk-button mk-button--secondary" href="http://linkedin.com/in/margaux-kan-07b4502" target="_blank" rel="noopener">LinkedIn</a><span class="mk-copy"><a href="mailto:margauxkan@gmail.com">Email me</a><button type="button" onclick="copyEmail(this)" aria-label="Copy email address"><span class="copy-email-tooltip" role="status">Copy email</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg></button></span></div>
     </div></div>
   </div>
   <div class="mk-surface" data-surface="paper"><div class="resume-inner">
@@ -653,7 +653,7 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
     <div class="mk-footer__columns">
       <nav aria-label="Work"><p>Work</p><ul><li><a class="mk-link mk-link--quiet" href="#work" onclick="openCaseStudy('venue'); return false;">Venue Studio</a></li><li><a class="mk-link mk-link--quiet" href="#work" onclick="openCaseStudy('ease'); return false;">AI Voice Search</a></li><li><a class="mk-link mk-link--quiet" href="#work" onclick="openCaseStudy('capital'); return false;">Capital Floorplan Platform</a></li></ul></nav>
       <nav aria-label="About"><p>About</p><ul><li><a class="mk-link mk-link--quiet" href="#leadership">Leadership &amp; Impact</a></li><li><a class="mk-link mk-link--quiet" href="#resume">Resume</a></li></ul></nav>
-      <nav aria-label="Elsewhere"><p>Elsewhere</p><ul><li><a class="mk-link mk-link--quiet" href="http://linkedin.com/in/margaux-kan-07b4502" target="_blank" rel="noopener">LinkedIn</a></li></ul></nav>
+      <nav aria-label="Stay connected"><p>Stay connected</p><ul><li><a class="mk-link mk-link--quiet" href="http://linkedin.com/in/margaux-kan-07b4502" target="_blank" rel="noopener">LinkedIn</a></li></ul></nav>
     </div>
   </div>
 </footer>
