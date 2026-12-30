@@ -295,6 +295,19 @@ html:not([data-mode='deck']) .pc .pc-stats{grid-template-columns:repeat(auto-fit
 html:not([data-mode='deck']) .slide:not(:last-of-type) .mk-foot{display:none}
 [data-mode='deck'] .slide .mk-foot{position:absolute;right:110px;bottom:10px;margin:0}
 [data-mode='deck'] .role .stats{bottom:46px}
+
+/* Page headings sit 8px lower; the phase nav stays put */
+[data-mode='deck'] .slide:not(.cover) .head { position: relative; top: 8px; }
+[data-mode='deck'] .role .split { margin-top: 36px; }
+[data-mode='deck'] .leadership .split { margin-top: 48px; }
+
+/* Prototype call to action: a button, kept apart from the phase nav */
+.explore .link { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--blue-600); color: #fff; font-size: 12px; }
+.explore .link:hover { background: var(--blue-800); color: #fff; }
+[data-tone='night'] .explore .link { background: var(--gold-300); color: var(--night-800); }
+[data-tone='night'] .explore .link:hover { background: #fff; }
+[data-mode='deck'] .explore { top: 34px; }
+[data-mode='deck'] .phases { right: 110px; }
 </style>
 </head>
 <body>
@@ -535,6 +548,8 @@ html:not([data-mode='deck']) .slide:not(:last-of-type) .mk-foot{display:none}
       <h2 class="title" data-in style="--n: 1">What made this&nbsp;hard</h2>
       <p class="lead" data-in style="--n: 2">This was the most complex product I worked on at&nbsp;ACV.</p>
     </header>
+    <ol class="phases" aria-label="Phases"><li>Understand</li><li>Frame</li><li>Explore</li><li aria-current="step">Validate</li><li>Deliver</li></ol>
+    <p class="explore screen-only" data-in style="--n: 3"><a class="link" href="prototypes/acv_capital_animated_demo_full_Final.html" target="_blank" rel="noopener">Explore prototype <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="sr">(opens in a new&nbsp;tab)</span></a></p>
     <ul class="cols">
       <li data-in style="--n: 3"><i class="point"></i><p class="label">The pressure</p><h3 class="name">More features,&nbsp;faster</h3><p>Sales pushed to launch more, and AI prototyping made new ideas quicker to&nbsp;produce.</p><p>Underwriting and compliance had reservations about releasing too many at&nbsp;once.</p></li>
       <li data-in style="--n: 4"><i class="point"></i><p class="label">The risk</p><h3 class="name">Features dealers might&nbsp;miss</h3><p>Many of our users aren’t very tech savvy, and the product team was unsure how to make them aware of new&nbsp;features.</p><p>Launching something didn’t mean dealers would notice it or adopt it&nbsp;quickly.</p></li>
