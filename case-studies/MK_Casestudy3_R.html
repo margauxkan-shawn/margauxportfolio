@@ -278,6 +278,16 @@ html:not([data-mode='deck']) .figfile .split { margin-top: 34px; }
 <style>
 .figfile .change{margin-top:28px}
 [data-mode='deck'] .figfile .change{position:absolute;left:110px;right:110px;bottom:78px;margin:0;font-size:22px}
+
+/* Page headings sit 8px lower */
+[data-mode='deck'] .slide:not(.cover) .head { position: relative; top: 8px; }
+/* Prototype call to action: a small button on its own line above the stages */
+.explore .link { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--blue-600); color: #fff; font-size: 12px; }
+.explore .link:hover { background: var(--blue-800); color: #fff; }
+[data-tone='night'] .explore .link { background: var(--gold-300); color: var(--night-800); }
+[data-tone='night'] .explore .link:hover { background: #fff; }
+[data-mode='deck'] .explore { top: 34px; }
+[data-mode='deck'] .phases { right: 110px; }
 </style>
 </head>
 <body>
@@ -537,6 +547,8 @@ html:not([data-mode='deck']) .figfile .split { margin-top: 34px; }
       <h2 class="title" data-in style="--n: 1">What made this hard</h2>
       <p class="lead" data-in style="--n: 2">AI made building screens faster. Deciding what to build still took&nbsp;people.</p>
     </header>
+    <ol class="phases" aria-label="Phases"><li>Understand</li><li>Frame</li><li>Explore</li><li>Validate</li><li aria-current="step">Deliver</li></ol>
+    <p class="explore screen-only" data-in style="--n: 3"><a class="link" href="prototypes/venue-studio-prototype.html" target="_blank" rel="noopener">View prototype <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="sr">(opens in a new tab)</span></a></p>
     <ul class="cols">
       <li data-in style="--n: 3"><i class="point"></i><p class="label">Challenge&nbsp;1</p><h3 class="name">Drawing the MVP line,&nbsp;fast</h3><p>We had to move very fast to deliver the&nbsp;MVP.</p><p>I helped product owners separate it from the future state, and find the missing use cases it needed to launch&nbsp;well.</p></li>
       <li data-in style="--n: 4"><i class="point"></i><p class="label">Challenge&nbsp;2</p><h3 class="name">Several designers, one&nbsp;prototype</h3><p>We shared a somewhat new workflow, working in one code repository with pull&nbsp;requests.</p><p>It took time to adjust to each other’s working hours and rhythm, and we learned a lot along the&nbsp;way.</p></li>
