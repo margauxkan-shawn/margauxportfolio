@@ -308,6 +308,9 @@ html:not([data-mode='deck']) .slide:not(:last-of-type) .mk-foot{display:none}
 [data-tone='night'] .explore .link:hover { background: #fff; }
 [data-mode='deck'] .explore { top: 34px; }
 [data-mode='deck'] .phases { right: 110px; }
+
+/* No transitions while the deck is first being arranged */
+[data-settling] .slide, [data-settling] .slide * { transition: none !important; }
 </style>
 </head>
 <body>
@@ -758,7 +761,13 @@ const CHART = {"stars":[[-46,34,2.2],[46,34,2],[-46,-42,2],[-38,22,1],[-26,22,1]
     if (mode === 'page') { slides.forEach((s) => { s.inert = false; }); countUp(); return; }
     left = (innerWidth - W * fit) / 2; top = (innerHeight - BAR - H * fit) / 2;
     deck.style.transform = `translate(${left}px, ${top}px) scale(${fit})`; root.style.setProperty('--fit', fit);
-    if (changed) { slides.forEach((s) => { s.dataset.at = 'now'; }); Stars.measure(); go(now, true); }
+    if (changed) {
+      // Sort the slides into place with transitions off, or every slide shows at once for a moment.
+      root.dataset.settling = '';
+      slides.forEach((s) => { s.dataset.at = 'now'; }); Stars.measure(); go(now, true);
+      slides[now].dataset.at = 'next'; void deck.offsetWidth; delete root.dataset.settling;
+      void deck.offsetWidth; slides[now].dataset.at = 'now';
+    }
     Stars.size();
   }
   addEventListener('resize', layout);
