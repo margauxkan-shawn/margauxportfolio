@@ -454,7 +454,7 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
 .mk-hero { position: relative; }
 .arch-scene { position: absolute !important; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .mk-hero__words, .mk-hero__rule, .mk-hero__highlights { z-index: 2; position: relative; }
-.mk-hero__rule > [data-running]::after { animation-duration: 4s; }
+.mk-hero__rule > [data-running]::after { animation-duration: 5s; }
 .constellation-svg { margin-block: -7.3% -3.6%; }
 /* Resume tabs: three headline-style titles on one hairline, with the gold marker from the opening under the open one */
 .resume-inner .mk-tabs > [role='tablist'] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: stretch; border-bottom: 1px solid var(--line); }
@@ -1187,7 +1187,7 @@ const archScene = (() => {
     m.path([[0, -46], [13, -30], [17, -8], [15, 20], [-15, 20], [-17, -8], [-13, -30]].map(fly), 1.2, true);
     m.path([[-16, 2], [-31, 28], [-15, 20]].map(fly), 1); m.path([[16, 2], [31, 28], [15, 20]].map(fly), 1);
     m.path(Array.from({ length: 10 }, (_, i) => fly([7 * Math.cos(i / 10 * TAU), -14 + 7 * Math.sin(i / 10 * TAU)])), 0.9, true);
-    [[-8, 44], [0, 62], [8, 44]].forEach(([x, y], i) => m.path([fly([x, 27]), fly([x, 27 + (y - 27) * lift * (1 + 0.22 * Math.sin(t * 9 + i * 2))])], 0.7));
+    [[-8, 44], [0, 62], [8, 44]].forEach(([x, y], i) => m.path([fly([x, 27]), fly([x, 27 + (y - 27) * lift * (1 + 0.22 * Math.sin(t * 4 + i * 2))])], 0.7));
     return m;
   }
   function outcomes(t, open) {                                                 // business results: bars and a trend that keeps climbing
@@ -1206,7 +1206,7 @@ const archScene = (() => {
   const shapes = [{ make: userDesign, pitch: 0.15, y: 4, sway: 0.14 }, { make: aiCode, pitch: 0.14, y: 2, sway: 0.14 }, { make: outcomes, pitch: 0.16, y: 8, sway: 0.14 }];
 
   // ── The swarm ──
-  const N = 430, TRAVEL = 7;                                                  // on load, 1 star in 7 flies in from the sky; the rest appear inside the arch
+  const N = 310, TRAVEL = 7;                                                  // on load, 1 star in 7 flies in from the sky; the rest appear inside the arch
   const stars = Array.from({ length: N }, (_, i) => ({
     late: rand(), a: Math.floor(rand() * 2) * Math.PI + (rand() - 0.5) * 1.5, r: 50 + 100 * rand() ** 0.7, h: (rand() - 0.5) * 2, w: 0.7 + rand() * 0.8, u: rand(), blue: rand() < 0.3, tw: rand() * TAU, size: 0.7 + rand() * 0.9,
     from: [-1000 + rand() * 1300, -420 + rand() * 760, -60 + rand() * 420, 1 + rand() * 1.6],
@@ -1228,7 +1228,7 @@ const archScene = (() => {
     S = a.width / 440; ox = a.left - h.left + 20 * S; oy = a.top - h.top; if (!raf) draw();
   }
 
-  const INTRO = 2.2, MORPH = 1.4;
+  const INTRO = 2.2, MORPH = 2.8;
   let time = 0, cur = 0, prev = -1, p = 0, raf = 0, last = 0, on = false, seen = true, tx = 0, ty = 0, px = 0, py = 0;
 
   const turn = (v, yaw, pitch, y) => { const c = Math.cos(yaw), s = Math.sin(yaw), C = Math.cos(pitch), P = Math.sin(pitch), x = v[0] * c + v[2] * s, z = v[2] * c - v[0] * s; return [x, v[1] * C + z * P + y, z * C - v[1] * P, v[3]]; };
@@ -1287,26 +1287,26 @@ const archScene = (() => {
     ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * ox, dpr * oy);
     ctx.strokeStyle = '#f5d488'; ctx.lineCap = 'round';
 
-    const open = ease(clamp((p - 0.5) / 0.5)), B = pose(cur, open), A = !intro && p < 1 ? pose(prev, 1 - ease(clamp(p / 0.3))) : null, storm = Math.sin(Math.PI * clamp(p));
+    const open = ease(clamp((p - 0.5) / 0.5)), B = pose(cur, open), A = !intro && p < 1 ? pose(prev, 1 - ease(clamp(p / 0.5))) : null, storm = Math.sin(Math.PI * clamp(p));
     ctx.save(); ctx.clip(opening);
     // the sky beyond the arch, shifting with the pointer
     ctx.globalCompositeOperation = 'lighter';
     let g = ctx.createRadialGradient(CX - px * 26, 326 - py * 20, 0, CX - px * 26, 326 - py * 20, 230);
-    g.addColorStop(0, `rgba(74,118,204,${0.34 + storm * 0.22})`); g.addColorStop(0.55, 'rgba(48,72,150,.13)'); g.addColorStop(1, 'rgba(20,40,90,0)');
+    g.addColorStop(0, `rgba(74,118,204,${0.34 + storm * 0.04})`); g.addColorStop(0.55, 'rgba(48,72,150,.13)'); g.addColorStop(1, 'rgba(20,40,90,0)');
     ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(30, 85, 340, 560);
     for (const d of deep) glow(d.x - px * 34 * d.z, d.y - py * 24 * d.z + Math.sin(time * 0.2 + d.tw) * 2, d.s * 4.4, (0.3 + 0.5 * d.z) * (0.65 + 0.35 * Math.sin(time * 1.3 + d.tw)), d.gold ? gold : ice);
     // light rising from the dial
     ctx.save(); ctx.translate(CX, 543); ctx.scale(1, 0.24);
-    g = ctx.createRadialGradient(0, 0, 0, 0, 0, 128); [[0, 0.42], [0.18, 0.2], [0.45, 0.07], [0.75, 0.018], [1, 0]].forEach(([at, a]) => g.addColorStop(at, `rgba(255,214,140,${a * (0.75 + storm * 0.9)})`));
+    g = ctx.createRadialGradient(0, 0, 0, 0, 0, 128); [[0, 0.42], [0.18, 0.2], [0.45, 0.07], [0.75, 0.018], [1, 0]].forEach(([at, a]) => g.addColorStop(at, `rgba(255,214,140,${a * (0.75 + storm * 0.15)})`));
     ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(-130, -130, 260, 260); ctx.restore();
     orbit(false);
     ctx.globalCompositeOperation = 'source-over';
-    if (A) glass(A, 1 - clamp(p / 0.25)); glass(B, ease(clamp((p - 0.6) / 0.4)));
+    if (A) glass(A, 1 - ease(clamp(p / 0.45))); glass(B, ease(clamp((p - 0.6) / 0.4)));
     ctx.globalCompositeOperation = 'lighter';
-    if (A) lines(A, 1, 1 - clamp(p / 0.25));
-    lines(B, clamp((p - 0.52) / 0.48), 1);
-    if (p >= 1) for (let i = 0; i < 5; i++) {                                  // sparks of light running along the lines
-      const f = time * 0.5 + i * 0.37, e = B.E[(Math.floor(f) * 11 + i * 17) % B.E.length], u = f % 1, a = B.P[e[0]], b = B.P[e[1]];
+    if (A) lines(A, 1, 1 - ease(clamp(p / 0.45)));
+    lines(B, clamp((p - 0.4) / 0.6), 1);
+    if (p >= 1) for (let i = 0; i < 3; i++) {                                  // sparks of light running along the lines
+      const f = time * 0.3 + i * 0.37, e = B.E[(Math.floor(f) * 11 + i * 17) % B.E.length], u = f % 1, a = B.P[e[0]], b = B.P[e[1]];
       glow(mix(a[0], b[0], u), mix(a[1], b[1], u), 9, Math.sin(u * Math.PI) * 0.9, ice);
     }
     if (p >= 1) B.flows.forEach(([a, b], n) => {
@@ -1320,9 +1320,10 @@ const archScene = (() => {
         const far = !A && i % TRAVEL === 0, k = ease(q), m = Math.sin(Math.PI * q) ** (A ? 0.8 : 1.6), th = s.a + s.h * 2.6 + time * 1.5 + q * 2.6 * s.w, r = s.r * (A ? 1 : 0.8);
         const o = [r * Math.cos(th), s.h * 205 * (1 - r / 300) - 14, r * Math.sin(th)], start = A ? spot(A, i) : far ? s.from : [...o, to[3]];
         v = [0, 1, 2].map((j) => mix(mix(start[j], to[j], k), o[j], m * (A ? 1 : 0.55))); v.push(mix(start[3], to[3], k) * (1 - m * 0.12));
+        if (A) { const g = q * q * q * (q * (q * 6 - 15) + 10), lift = Math.sin(Math.PI * g) * 16; v = [mix(start[0], to[0], g) + lift * Math.cos(s.a), mix(start[1], to[1], g) + lift * s.h, mix(start[2], to[2], g), mix(start[3], to[3], g)]; }
       }
       const far = !A && i % TRAVEL === 0, soft = A || q >= 1 ? 1 : far ? mix(0.55, 1, q) : ease(clamp(q * 1.8 - 0.25));
-      const sits = i % 5 === 2 || i % 5 === 4; if (sits && q > 0.12 && q < 0.88) continue;   // 2 stars in 5 sit out each change, to keep the swirl light
+      const sits = A ? i >= B.V.length && i % 3 !== 0 : i % 5 === 2 || i % 5 === 4; if (sits && q > 0.12 && q < 0.88) continue;   // 2 stars in 5 sit out each change, to keep the swirl light
       const rest = sits && q < 1 ? clamp(Math.abs(q - 0.5) / 0.12 - 3.17) : 1;
       const f = flat(v), tw = 0.8 + 0.2 * Math.sin(time * 2 + s.tw), vertex = i < B.V.length;
       const item = [f[0], f[1], v[3] * 2.7 * f[2] * (i === B.hot && p >= 1 ? 1.25 + 0.3 * Math.sin(time * 3) : 1), rest * soft * tw * clamp(0.86 + v[2] / 500) * (vertex ? 1 : mix(0.85, 0.42, q)), s.blue && !vertex ? ice : gold];
@@ -1340,7 +1341,7 @@ const archScene = (() => {
   }
   function wake() { if (on && seen && !raf) raf = requestAnimationFrame(tick); }
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const a = svg.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (e.clientX - a.left - a.width / 2) / (innerWidth * 0.5))); ty = Math.max(-1, Math.min(1, (e.clientY - a.top - a.height / 2) / (innerHeight * 0.6))); }, { passive: true });
-  new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; last = 0; wake(); }).observe(arch);
+  new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; last = 0; if (!seen && prev >= 0) p = 1; wake(); }).observe(arch);
   new ResizeObserver(size).observe(hero); size();
   return {
     show(n) { n %= shapes.length; if (n === cur) return; prev = cur; cur = n; p = 0; wake(); },   // follows the headline, so they can't drift apart
@@ -1361,13 +1362,20 @@ function nextMorph() {
 function setMotion(on) {
   clearInterval(morphTimer);
   night.toggleAttribute('data-paused', !on);
-  if (on) { restartRule(); morphTimer = setInterval(nextMorph, 4000); } else { heroRule.removeAttribute('data-running'); }
+  if (on) { restartRule(); morphTimer = setInterval(nextMorph, 5000); } else { heroRule.removeAttribute('data-running'); }
   archScene.run(on);
   
   
 }
 
 if (still) { heroRule.removeAttribute('data-running'); archScene.run(false); } else setMotion(true);
+
+// Stages only advance while the header is on screen
+new IntersectionObserver((e) => {
+  if (still || night.hasAttribute('data-paused')) return;
+  clearInterval(morphTimer);
+  if (e[e.length - 1].isIntersecting) { restartRule(); morphTimer = setInterval(nextMorph, 5000); }
+}).observe(document.querySelector('.mk-hero__arch'));
 
 // ── Header turns solid once the page scrolls ──
 const siteNav = document.getElementById('siteNav');
