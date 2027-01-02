@@ -454,7 +454,7 @@ body { margin: 0; background: var(--mk-dawn); overflow-x: hidden; }
 .mk-hero { position: relative; }
 .arch-scene { position: absolute !important; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .mk-hero__words, .mk-hero__rule, .mk-hero__highlights { z-index: 2; position: relative; }
-.mk-hero__rule > [data-running]::after { animation-duration: 6.5s; }
+.mk-hero__rule > [data-running]::after { animation-duration: 4s; }
 .constellation-svg { margin-block: -7.3% -3.6%; }
 /* Resume tabs: three headline-style titles on one hairline, with the gold marker from the opening under the open one */
 .resume-inner .mk-tabs > [role='tablist'] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: stretch; border-bottom: 1px solid var(--line); }
@@ -582,12 +582,12 @@ footer .foot-mail::before { content: ''; width: 28px; }
   <div class="mk-hero__main">
     <div class="mk-hero__words">
       <p class="mk-text mk-text--eyebrow hero-role"><span>Senior Design Leader</span><span>Strategy, Systems &amp; AI</span></p>
-      <h1 class="mk-text mk-text--display"><span class="mk-sr">Design that moves business.</span><span aria-hidden="true">Design that<span class="mk-hero__endings"><span class="hero-morph" data-on>moves business.</span><span class="hero-morph">earns trust.</span><span class="hero-morph">scales teams.</span><span class="hero-morph">ships faster.</span><span class="hero-morph">changes minds.</span></span></span></h1>
+      <h1 class="mk-text mk-text--display"><span class="mk-sr">Design that moves business.</span><span aria-hidden="true">Design that<span class="mk-hero__endings"><span class="hero-morph" data-on>earns trust.</span><span class="hero-morph">ships faster.</span><span class="hero-morph">moves business.</span></span></span></h1>
       <p class="mk-text mk-text--lead">I have <strong>18 years of design experience</strong> across banking, insurance, telecom, and automotive. I’ve led design teams, and I still <strong>build things myself</strong>, including coded prototypes made with <strong>Claude Code</strong>.</p>
       <div class="mk-hero__actions"><a class="mk-button mk-button--primary" href="#work">View work</a><span class="mk-copy"><a href="mailto:margauxkan@gmail.com">Get in touch</a><button type="button" onclick="copyEmail(this)" aria-label="Copy email address"><span class="copy-email-tooltip" role="status">Copy email</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg></button></span></div>
     </div>
     <div class="mk-hero__arch" aria-hidden="true">
-      <!-- The arch and its device constellations -->
+      <!-- The arch and its constellations -->
       <svg class="constellation-svg" viewBox="-20 0 440 700" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="afGold" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="398" y2="0"><stop offset="0" stop-color="#b48a4a"/><stop offset=".22" stop-color="#f3d999"/><stop offset=".5" stop-color="#fff1c9"/><stop offset=".78" stop-color="#f3d999"/><stop offset="1" stop-color="#b48a4a"/></linearGradient>
@@ -699,7 +699,7 @@ footer .foot-mail::before { content: ''; width: 28px; }
       <nav aria-label="About"><p>About</p><ul><li><a class="mk-link mk-link--quiet" href="#leadership">Leadership &amp; Impact</a></li><li><a class="mk-link mk-link--quiet" href="#resume">Resume</a></li></ul></nav>
       <nav aria-label="Stay connected"><p>Stay connected</p><ul><li><a class="mk-link mk-link--quiet" href="http://linkedin.com/in/margaux-kan-07b4502" target="_blank" rel="noopener">LinkedIn</a></li><li class="foot-mail"><a class="mk-link mk-link--quiet" href="mailto:margauxkan@gmail.com">Email me</a><button type="button" onclick="copyEmail(this)" aria-label="Copy email address"><span class="copy-email-tooltip" role="status">Copy email</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg></button></li></ul></nav>
     </div>
-    <p class="mk-footer__copyright">© 2026 Margaux Kan. All rights reserved.</p>
+    <p class="mk-footer__copyright">© 2027 Margaux Kan. All rights reserved.</p>
   </div>
 </footer>
 
@@ -1115,11 +1115,11 @@ const morphs = document.querySelectorAll('.hero-morph');
 const heroRule = document.getElementById('heroRule');
 
 
-// ── The arch: one swarm of stars that builds a laptop, a tablet and a phone in 3D ──
+// ── The arch: one swarm of stars that builds a user with a design, code with AI and outcomes in 3D ──
 const archScene = (() => {
   const arch = document.querySelector('.mk-hero__arch'), hero = document.querySelector('.mk-hero');
   const canvas = document.createElement('canvas'); canvas.className = 'arch-scene';
-  const ctx = canvas.getContext('2d'); if (!ctx) return { next() {}, run() {} };
+  const ctx = canvas.getContext('2d'); if (!ctx) return { show() {}, run() {} };
   hero.prepend(canvas);
   const svg = arch.querySelector('svg');
   const TAU = Math.PI * 2, FOCAL = 900, CX = 200, CY = 358, FIT = 0.96;           // drawing units match the arch: 440 x 700, starting at x = -20
@@ -1127,71 +1127,80 @@ const archScene = (() => {
   const ease = (t) => t * t * (3 - 2 * t), out = (t) => 1 - (1 - t) ** 3;
   const rand = ((s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; })(4711);
 
-  // ── The three objects. Each returns points [x, y, z, size], lines [a, b, strength] and glass faces. ──
-  function box(w, h, d, V, E, F) {
-    const o = V.length;
-    for (const z of [d / 2, -d / 2]) for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) V.push([x * w / 2, y * h / 2, z, z > 0 ? 5 : 2.6]);
-    for (let i = 0; i < 4; i++) { E.push([o + i, o + (i + 1) % 4, 1], [o + 4 + i, o + 4 + (i + 1) % 4, 0.45], [o + i, o + 4 + i, 0.45]); }
-    F.push([o + 4, o + 5, o + 6, o + 7], [o, o + 1, o + 2, o + 3]);
+  // ── The three scenes: user and design, code with AI, outcomes. Each returns points [x, y, z, size], lines [a, b, strength] and glass faces. ──
+  function model() {
+    const m = { V: [], E: [], F: [], flows: [], hot: 0 };
+    m.path = (pts, k = 1, closed = false) => { const o = m.V.length; pts.forEach((v) => m.V.push(v)); for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) m.E.push([o + i, o + (i + 1) % pts.length, k]); return o; };
+    return m;
   }
-  const path = (V, E, pts, k, closed) => { const o = V.length; pts.forEach((p) => V.push(p)); for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) E.push([o + i, o + (i + 1) % pts.length, k]); };
-
-  function laptop(t, open) {
-    const V = [], E = [], F = [], W = 116, D = 78, H = 154, by = 92, a = mix(0.06, 1.9, open);
-    const lid = (x, h, lift = 0) => [x, by - h * Math.sin(a) + lift * Math.cos(a) * -1, -D + h * Math.cos(a) + lift * Math.sin(a)];
-    // base
-    V.push([-W, by, -D, 4], [W, by, -D, 4], [W, by, D, 5.4], [-W, by, D, 5.4], [W, by + 7, D, 2], [-W, by + 7, D, 2]);
-    E.push([0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1], [2, 4, 0.5], [4, 5, 0.6], [5, 3, 0.5]); F.push([0, 1, 2, 3]);
-    // keys and trackpad
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) V.push([-92 + c * 23, by, -56 + r * 23, 1.5]);
-    path(V, E, [[-34, by, 22, 1.8], [34, by, 22, 1.8], [34, by, 60, 1.8], [-34, by, 60, 1.8]], 0.6, true);
-    // lid and screen
-    const o = V.length;
-    V.push([...lid(-W, H), 5.6], [...lid(W, H), 5.6]); E.push([0, o, 1], [o, o + 1, 1], [o + 1, 1, 1]); F.push([0, o, o + 1, 1]);
-    path(V, E, [[...lid(-W + 13, H - 12), 2], [...lid(W - 13, H - 12), 2], [...lid(W - 13, 14), 2], [...lid(-W + 13, 14), 2]], 0.55, true);
-    // a rising chart that lifts off the screen
-    const up = ease(clamp(open * 1.6 - 0.6)), hs = [30, 52, 44, 78, 92, 150];
-    hs.forEach((h, i) => { const x = -84 + i * 33.6; V.push([...lid(x, 24, 4), 1.4]); });
-    const g = V.length - 6;
-    path(V, E, hs.map((h, i) => [...lid(-84 + i * 33.6, 24 + up * (h + 3 * Math.sin(t * 1.3 + i)), 10 + up * i * 5), i === 5 ? 7 : 3.4]), 1.25, false);
-    for (let i = 0; i < 6; i++) E.push([g + i, g + 6 + i, 0.35]);
-    return { V, E, F, hot: V.length - 1 };
+  function person(m, x, y, z, s, k) {                                          // head and shoulders
+    const size = 3 * Math.max(0.75, s);
+    m.path(Array.from({ length: 14 }, (_, i) => [x + 22 * s * Math.cos(i / 14 * TAU - Math.PI / 2), y - 34 * s + 22 * s * Math.sin(i / 14 * TAU - Math.PI / 2), z, size]), k, true);
+    m.path(Array.from({ length: 11 }, (_, i) => { const a = Math.PI + i / 10 * Math.PI; return [x + 46 * s * Math.cos(a), y + 42 * s + 46 * s * Math.sin(a), z, size]; }), k, true);
   }
-  function tablet(t, open) {
-    const V = [], E = [], F = [], z = 7 + 26 * open;
-    box(196, 264, 14, V, E, F);
-    path(V, E, [[-84, -118, 7, 1.8], [84, -118, 7, 1.8], [84, 118, 7, 1.8], [-84, 118, 7, 1.8]], 0.5, true);
-    // compass dial floating off the glass
-    const R = 62, y0 = -28, done = 0.72 * ease(open);
-    const ring = []; for (let i = 0; i < 28; i++) { const a = -Math.PI / 2 + i / 28 * TAU; ring.push([R * Math.cos(a), y0 + R * Math.sin(a), z, i % 7 ? (i / 28 < done ? 2.6 : 1.3) : 4]); }
-    path(V, E, ring, 0.7, true);
-    const n = 0.7 + Math.sin(t * 0.9) * 0.28 + (1 - open) * 5, p = (r, a, l) => [r * Math.cos(a), y0 + r * Math.sin(a), z + l, 3];
-    path(V, E, [[...p(48, n - Math.PI / 2, 12).slice(0, 3), 6.4], p(11, n, 6), p(48, n + Math.PI / 2, 12), p(11, n + Math.PI, 6)], 1.2, true);
-    V.push([0, y0, z + 10, 3.6]); const hot = V.length - 5;
-    // three goals beneath
-    [52, 74, 96].forEach((y, i) => { const w = [128, 92, 110][i]; path(V, E, [[-66, y, 9, 2.6], [-66 + w * ease(open), y, 9, 3.2]], 0.9, false); });
-    return { V, E, F, hot };
+  function spark(m, x, y, z, r, k) {                                           // the four-point AI spark
+    const pts = [];
+    for (let i = 0; i < 4; i++) { const a = -Math.PI / 2 + i * Math.PI / 2; pts.push([x + r * Math.cos(a), y + r * Math.sin(a), z, 5.4], [x + r * 0.22 * Math.cos(a + Math.PI / 4), y + r * 0.22 * Math.sin(a + Math.PI / 4), z, 2.4]); }
+    m.path(pts, k, true); m.V.push([x, y, z + 6, 7]); return m.V.length - 1;
   }
-  function phone(t, open) {
-    const V = [], E = [], F = [], z = 8 + 28 * open;
-    box(150, 292, 16, V, E, F);
-    path(V, E, [[-65, -134, 8, 1.8], [65, -134, 8, 1.8], [65, 134, 8, 1.8], [-65, 134, 8, 1.8]], 0.5, true);
-    path(V, E, [[-16, -122, 9, 2], [16, -122, 9, 2]], 0.8, false);
-    // speech bubble
-    path(V, E, [[-48, -96, z, 3.2], [48, -96, z, 3.2], [48, -52, z, 3.2], [-20, -52, z, 2.4], [-34, -36, z, 3.6], [-36, -52, z, 2.4], [-48, -52, z, 3.2]], 0.95, true);
-    [-20, 0, 20].forEach((x, i) => V.push([x, -74 - 3 * Math.max(0, Math.sin(t * 3 - i * 0.7)), z + 4, 3]));
-    // live voice wave
-    let hot = 0;
-    for (let i = 0; i < 13; i++) {
-      const env = Math.cos((i - 6) / 6.6 * Math.PI / 2), h = 4 + open * env * (17 + 19 * Math.sin(t * 2.6 + i * 0.9) * Math.sin(t * 1.1 + i * 0.35));
-      path(V, E, [[-66 + i * 11, 22 - h, z * 0.8, 2.3], [-66 + i * 11, 22 + h, z * 0.8, 2.3]], 1.15, false);
-    }
-    // microphone button
-    const m = []; for (let i = 0; i < 12; i++) m.push([19 * Math.cos(i / 12 * TAU), 98 + 19 * Math.sin(i / 12 * TAU), 12, 1.7]); path(V, E, m, 0.7, true);
-    V.push([0, 98, 14, 6.5]); hot = V.length - 1;
-    return { V, E, F, hot };
+  function design(t, open) {
+    const m = model(), lift = ease(open);
+    m.path([[-108, -128, -6, 2.6], [108, -128, -6, 2.6], [108, 98, -6, 2.6], [-108, 98, -6, 2.6]], 0.9, true); m.F.push([0, 1, 2, 3]);
+    m.path([[-108, -102, -6, 2], [108, -102, -6, 2]], 0.6);
+    [-94, -82, -70].forEach((x) => m.V.push([x, -115, -4, 3]));
+    const z = -6 + 12 * lift;
+    m.path([[-90, -86, z, 2.6], [90, -86, z, 2.6], [90, -6, z, 2.6], [-90, -6, z, 2.6]], 0.7, true);
+    m.path([[-90, -86, z, 1.6], [90, -6, z, 1.6]], 0.3); m.path([[90, -86, z, 1.6], [-90, -6, z, 1.6]], 0.3);
+    [[14, 120], [34, 92]].forEach(([y, w]) => m.path([[-90, y, z, 2.6], [-90 + w, y, z, 2.6]], 0.9));
+    const b = -6 + 26 * lift;
+    m.path([[-90, 56, b, 2.6], [-16, 56, b, 2.6], [-16, 80, b, 2.6], [-90, 80, b, 2.6]], 1.1, true);
+    m.path(Array.from({ length: 15 }, (_, i) => { const u = i / 14, v = 1 - u; return [v * v * v * -30 + 3 * v * v * u * 10 + 3 * v * u * u * 60 + u * u * u * 122, v * v * v * 112 + 3 * v * v * u * 30 + 3 * v * u * u * 128 + u * u * u * 36, -6 + 44 * lift, i === 0 || i === 14 ? 5.6 : 2]; }), 1.1);
+    const cx = 26 + 12 * Math.sin(t * 1.1) + 60 * (1 - lift), cy = 40 + 8 * Math.cos(t * 1.4) + 50 * (1 - lift);
+    m.path([[0, 0], [0, 44], [11, 34], [19, 52], [28, 47], [20, 31], [34, 30]].map(([x, y], i) => [cx + x, cy + y, -6 + 52 * lift, i ? 2.6 : 5]), 1.2, true);
+    m.hot = m.V.length - 7;
+    return m;
   }
-  const shapes = [{ make: laptop, pitch: 0.42, y: -2, fit: 0.92, sway: 0.42 }, { make: tablet, pitch: 0.16, y: -6, sway: 0.5 }, { make: phone, pitch: 0.14, y: -4, sway: 0.55 }];
+  function userDesign(t, open) {                                               // a user in front of the design made for them
+    const m = design(t, open);
+    m.V = m.V.map(([x, y, z, s]) => [x * 0.84 + 22, y * 0.84 - 24, z, s]);
+    person(m, -74, 76 + 3 * Math.sin(t * 1.4), 52, 0.95, 1.15);
+    return m;
+  }
+  function aiCode(t, open) {                                                   // code written with AI, then launched
+    const m = model(), lift = ease(open);
+    m.path([[-112, -76, -6, 2.6], [64, -76, -6, 2.6], [64, 112, -6, 2.6], [-112, 112, -6, 2.6]], 0.9, true); m.F.push([0, 1, 2, 3]);
+    m.path([[-112, -52, -6, 2], [64, -52, -6, 2]], 0.6);
+    [-98, -86, -74].forEach((x) => m.V.push([x, -64, -4, 3]));
+    const z = -6 + 26 * lift;                                                  // </>
+    m.path([[-56, -30, z, 4], [-86, -6, z, 5], [-56, 18, z, 4]], 1.2);
+    m.path([[-10, -38, z, 4], [-38, 26, z, 4]], 1.2);
+    m.path([[8, -30, z, 4], [38, -6, z, 5], [8, 18, z, 4]], 1.2);
+    [[-92, 44, 70], [-72, 64, 104], [-72, 84, 62], [-92, 102, 44]].forEach(([x, y, w]) => m.path([[x, y, 8, 2.6], [x + w * lift, y, 8, 2.6]], 0.8));
+    // three things with air between them: code below, AI above left, the launch above right
+    m.V = m.V.map(([x, y, depth, s]) => [x * 0.9 + 20, y * 0.9 + 28, depth, s]);
+    m.hot = spark(m, -66, -104, 24, (30 + 2 * Math.sin(t * 2)) * mix(0.4, 1, lift), 1.2);
+    const rx = 48 + 16 * lift, ry = -80 - 36 * lift + 4 * Math.sin(t * 2), tilt = 0.6;   // the rocket: shipping it
+    const fly = ([x, y]) => [rx + x * Math.cos(tilt) - y * Math.sin(tilt), ry + x * Math.sin(tilt) + y * Math.cos(tilt), 30, 3.2];
+    m.path([[0, -46], [13, -30], [17, -8], [15, 20], [-15, 20], [-17, -8], [-13, -30]].map(fly), 1.2, true);
+    m.path([[-16, 2], [-31, 28], [-15, 20]].map(fly), 1); m.path([[16, 2], [31, 28], [15, 20]].map(fly), 1);
+    m.path(Array.from({ length: 10 }, (_, i) => fly([7 * Math.cos(i / 10 * TAU), -14 + 7 * Math.sin(i / 10 * TAU)])), 0.9, true);
+    [[-8, 44], [0, 62], [8, 44]].forEach(([x, y], i) => m.path([fly([x, 27]), fly([x, 27 + (y - 27) * lift * (1 + 0.22 * Math.sin(t * 9 + i * 2))])], 0.7));
+    return m;
+  }
+  function outcomes(t, open) {                                                 // business results: bars and a trend that keeps climbing
+    const m = model(), up = ease(open);
+    m.path([[-108, -108, 0, 3], [-108, 96, 0, 4], [112, 96, 0, 3]], 0.9);
+    [48, 78, 112, 158].forEach((h, i) => {
+      const x = -86 + i * 50, top = 96 - h * up, z = 8 + i * 4, o = m.V.length;
+      m.path([[x, 96, z, 2.6], [x, top, z, 4], [x + 28, top, z, 4], [x + 28, 96, z, 2.6]], 1, true); m.F.push([o, o + 1, o + 2, o + 3]);
+    });
+    const line = [[-94, 24], [-44, -12], [-8, 0], [36, -58], [96, -116]].map(([x, y], i) => [x, 96 + (y - 96) * up + 2 * Math.sin(t * 1.4 + i), 40, 4.6]);
+    m.path(line, 1.25);
+    m.path([[68, -112 * up, 40, 3.6], [line[4][0], line[4][1], 40, 5], [94, line[4][1] + 30 * up, 40, 3.6]], 1.25);
+    m.V.push([line[4][0] + 10, line[4][1] - 14, 44, 7]); m.hot = m.V.length - 1;
+    return m;
+  }
+  const shapes = [{ make: userDesign, pitch: 0.15, y: 4, sway: 0.14 }, { make: aiCode, pitch: 0.14, y: 2, sway: 0.14 }, { make: outcomes, pitch: 0.16, y: 8, sway: 0.14 }];
 
   // ── The swarm ──
   const N = 430, TRAVEL = 7;                                                  // on load, 1 star in 7 flies in from the sky; the rest appear inside the arch
@@ -1216,18 +1225,18 @@ const archScene = (() => {
     S = a.width / 440; ox = a.left - h.left + 20 * S; oy = a.top - h.top; if (!raf) draw();
   }
 
-  const INTRO = 2.9, MORPH = 2.1;
+  const INTRO = 2.2, MORPH = 1.4;
   let time = 0, cur = 0, prev = -1, p = 0, raf = 0, last = 0, on = false, seen = true, tx = 0, ty = 0, px = 0, py = 0;
 
   const turn = (v, yaw, pitch, y) => { const c = Math.cos(yaw), s = Math.sin(yaw), C = Math.cos(pitch), P = Math.sin(pitch), x = v[0] * c + v[2] * s, z = v[2] * c - v[0] * s; return [x, v[1] * C + z * P + y, z * C - v[1] * P, v[3]]; };
   const flat = (v) => { const k = FOCAL / (FOCAL - v[2]); return [CX + v[0] * k * FIT, CY + v[1] * k * FIT, k]; };
   function pose(i, open) {
-    const s = shapes[i], m = s.make(time, open), yaw = Math.sin(time * 0.42 + i) * s.sway + px * 0.45;
+    const s = shapes[i], m = s.make(time, open), yaw = Math.sin(time * 0.42 + i) * s.sway + px * 0.08;
     if (!s.map) {                                                              // share the stars out by line length, so short lines don't clump
       const f = s.make(0, 1), L = f.E.map(([a, b, k]) => Math.hypot(...[0, 1, 2].map((j) => f.V[a][j] - f.V[b][j])) * Math.min(1, k)), sum = L.reduce((a, b) => a + b, 0);
       let e = 0, run = L[0]; s.map = []; for (let j = 0; j < 311; j++) { const at = ((j * 97) % 311 + 0.5) / 311 * sum; e = 0; run = L[0]; while (run < at && e < L.length - 1) run += L[++e]; s.map.push(e); }
     }
-    m.map = s.map; m.V = m.V.map((v) => turn(s.fit ? [v[0] * s.fit, v[1] * s.fit, v[2] * s.fit, v[3]] : v, yaw, s.pitch - py * 0.22, s.y + Math.sin(time * 0.8) * 4)); m.P = m.V.map(flat); return m;
+    m.map = s.map; m.V = m.V.map((v) => turn(s.fit ? [v[0] * s.fit, v[1] * s.fit, v[2] * s.fit, v[3]] : v, yaw, s.pitch - py * 0.08, s.y + Math.sin(time * 0.8) * 4)); m.P = m.V.map(flat); return m;
   }
   function spot(m, i) {                                                        // where star i belongs on an object
     if (i < m.V.length) return m.V[i];
@@ -1297,6 +1306,10 @@ const archScene = (() => {
       const f = time * 0.5 + i * 0.37, e = B.E[(Math.floor(f) * 11 + i * 17) % B.E.length], u = f % 1, a = B.P[e[0]], b = B.P[e[1]];
       glow(mix(a[0], b[0], u), mix(a[1], b[1], u), 9, Math.sin(u * Math.PI) * 0.9, ice);
     }
+    if (p >= 1) B.flows.forEach(([a, b], n) => {
+      const u = (time * 0.33 + n * 0.23) % 1, A1 = B.P[a], B1 = B.P[b];
+      glow(mix(A1[0], B1[0], u), mix(A1[1], B1[1], u), 10, Math.sin(u * Math.PI), ice);
+    });
     const front = [];
     for (let i = 0; i < N; i++) {
       const s = stars[i], to = spot(B, i), q = clamp((p - s.late * 0.28) / 0.72); let v = to;
@@ -1327,7 +1340,7 @@ const archScene = (() => {
   new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; last = 0; wake(); }).observe(arch);
   new ResizeObserver(size).observe(hero); size();
   return {
-    next() { if (p < 1) return; prev = cur; cur = (cur + 1) % shapes.length; p = 0; wake(); },
+    show(n) { n %= shapes.length; if (n === cur) return; prev = cur; cur = n; p = 0; wake(); },   // follows the headline, so they can't drift apart
     run(yes) { on = yes; last = 0; if (yes) wake(); else { cancelAnimationFrame(raf); raf = 0; p = 1; draw(); } },   // stopping always leaves a finished object
   };
 })();
@@ -1340,12 +1353,12 @@ function nextMorph() {
   morphCurrent = (morphCurrent + 1) % morphs.length;
   morphs[morphCurrent].setAttribute('data-on', '');
   restartRule();
-  archScene.next();
+  archScene.show(morphCurrent);
 }
 function setMotion(on) {
   clearInterval(morphTimer);
   night.toggleAttribute('data-paused', !on);
-  if (on) { restartRule(); morphTimer = setInterval(nextMorph, 6500); } else { heroRule.removeAttribute('data-running'); }
+  if (on) { restartRule(); morphTimer = setInterval(nextMorph, 4000); } else { heroRule.removeAttribute('data-running'); }
   archScene.run(on);
   
   
